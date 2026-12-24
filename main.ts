@@ -102,7 +102,7 @@ function main(): void {
     answers.push(decide({ order, size, ceiling, capacity, seat }));
   }
   mkdirSync(outputDir, { recursive: true });
-  writeFileSync(join(outputDir, id + ".out"), answers.join("\n") + "\n");
+  writeFileSync(join(process.env.MAKEFUN_OUTPUT_DIR || "/output", id + ".out"), answers.join("\n") + "\n");
 }
 
 main();
